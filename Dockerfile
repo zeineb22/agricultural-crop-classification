@@ -1,0 +1,17 @@
+FROM python:3.9-alpine
+
+WORKDIR /app
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+# Install dependencies
+RUN apk add --no-cache postgresql-client
+
+#  Exposing port for Flask
+EXPOSE 5000
+
+#  Running Flask
+CMD ["flask", "run", "--host=0.0.0.0"] 
